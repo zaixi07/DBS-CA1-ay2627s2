@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reviews</title>
+    <link rel="stylesheet" href="/review/retrieve/all/style.css">
+    <script src="/review/retrieve/all/script.js" defer></script>
+</head>
+<body>
+    <nav>
+        <a href="/product/retrieve">Products</a>
+        <a href="/review/create">Create Review</a>
+        <a href="/review/retrieve/all">My Reviews</a>
+        <span id="navUsername"></span>
+    </nav>
+
+    <main class="container">
+        <header class="page-header">
+            <div>
+                <h1>My Reviews</h1>
+                <p class="subtitle">View your submitted product reviews.</p>
+            </div>
+
+            <a class="primary-link" href="/review/create">
+                + Create Review
+            </a>
+        </header>
+
+        <p id="reviewCount"></p>
+
+        <div id="message" role="status"></div>
+
+        <section id="reviewList"></section>
+    </main>
+</body>
+</html>

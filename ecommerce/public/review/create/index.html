@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Review</title>
+    <link rel="stylesheet" href="/review/create/style.css">
+    <script src="/review/create/script.js" defer></script>
+</head>
+<body>
+    <nav>
+        <a href="/product/retrieve">Products</a>
+        <a href="/review/create">Create Review</a>
+        <a href="/review/retrieve/all">My Reviews</a>
+        <span id="navUsername"></span>
+    </nav>
+
+    <main class="container">
+        <h1>Create Review</h1>
+        <p class="subtitle">Share your experience with a purchased product.</p>
+
+        <form id="reviewForm">
+            <label for="productId">Product ID</label>
+            <input type="number" id="productId" required>
+
+            <label for="rating">Rating</label>
+            <select id="rating" required>
+                <option value="">Select a rating</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Good</option>
+                <option value="3">3 - Average</option>
+                <option value="2">2 - Poor</option>
+                <option value="1">1 - Very Poor</option>
+            </select>
+
+            <label for="content">Review Content</label>
+            <textarea id="content" rows="6"
+                placeholder="Write your review here..." required></textarea>
+
+            <button type="submit" id="submitBtn">
+                Submit Review
+            </button>
+        </form>
+
+        <div id="message" role="status"></div>
+
+        <a class="secondary-link" href="/review/retrieve/all">
+            View My Reviews
+        </a>
+    </main>
+</body>
+</html>

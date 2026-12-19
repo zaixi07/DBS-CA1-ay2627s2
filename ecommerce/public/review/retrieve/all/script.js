@@ -111,7 +111,25 @@ function createReviewCard(review) {
 
     footer.append(author, commentCount);
 
-    card.append(header, rating, content, footer);
+     // Review action buttons
+    const actions = document.createElement("div");
+    actions.className = "review-actions";
+
+    const editLink = document.createElement("a");
+    editLink.className = "edit-link";
+    editLink.textContent = "Edit Review";
+    editLink.href =
+     `/review/update?id=${encodeURIComponent(review.reviewId)}`;
+
+    const deleteLink = document.createElement("a");
+    deleteLink.className = "delete-link";
+    deleteLink.textContent = "Delete Review";
+    deleteLink.href =
+        `/review/delete?id=${encodeURIComponent(review.reviewId)}`;
+
+    actions.append(editLink, deleteLink);
+
+    card.append(header, rating, content, footer, actions);
 
     return card;
 }

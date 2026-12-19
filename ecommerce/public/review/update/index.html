@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Review</title>
+    <link rel="stylesheet" href="/review/create/style.css">
+    <script src="/review/update/script.js" defer></script>
+</head>
+<body>
+    <nav>
+        <a href="/product/retrieve">Products</a>
+        <a href="/review/create">Create Review</a>
+        <a href="/review/retrieve/all">My Reviews</a>
+        <span id="navUsername"></span>
+    </nav>
+
+    <main class="container">
+        <h1>Update Review</h1>
+        <p class="subtitle">Edit your existing product review.</p>
+
+        <div id="message" role="status"></div>
+
+        <form id="reviewForm" hidden>
+            <label for="reviewId">Review ID</label>
+            <input type="number" id="reviewId" readonly>
+
+            <label for="productName">Product</label>
+            <input type="text" id="productName" readonly>
+
+            <label for="rating">Rating</label>
+            <select id="rating" required>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Good</option>
+                <option value="3">3 - Average</option>
+                <option value="2">2 - Poor</option>
+                <option value="1">1 - Very Poor</option>
+            </select>
+
+            <label for="content">Review Content</label>
+            <textarea id="content" rows="6" required></textarea>
+
+            <button type="submit" id="submitBtn">
+                Save Changes
+            </button>
+        </form>
+
+        <a class="secondary-link" href="/review/retrieve/all">
+            Back to My Reviews
+        </a>
+    </main>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Review</title>
+    <link rel="stylesheet" href="/review/create/style.css">
+    <link rel="stylesheet" href="/review/delete/style.css">
+    <script src="/review/delete/script.js" defer></script>
+</head>
+<body>
+    <nav>
+        <a href="/product/retrieve">Products</a>
+        <a href="/review/create">Create Review</a>
+        <a href="/review/retrieve/all">My Reviews</a>
+        <span id="navUsername"></span>
+    </nav>
+
+    <main class="container">
+        <h1>Delete Review</h1>
+        <p class="subtitle">Confirm the review you want to delete.</p>
+
+        <div id="message" role="status"></div>
+
+        <section id="deleteSection" hidden>
+            <div class="review-preview">
+                <h2 id="productName"></h2>
+                <p id="reviewId"></p>
+                <p id="rating"></p>
+                <p id="content"></p>
+                <p id="commentCount"></p>
+            </div>
+
+            <div class="warning">
+                <strong>Warning</strong>
+                <p>
+                    Deleting this review will also permanently
+                    delete all associated comments and replies.
+                    This action cannot be undone.
+                </p>
+            </div>
+
+            <label class="confirm-label">
+                <input type="checkbox" id="confirmDelete">
+                I understand and want to delete this review.
+            </label>
+
+            <button id="deleteBtn" class="danger-btn" disabled>
+                Delete Review
+            </button>
+        </section>
+
+        <a class="secondary-link" href="/review/retrieve/all">
+            Cancel and Return to My Reviews
+        </a>
+    </main>
+</body>
+</html>

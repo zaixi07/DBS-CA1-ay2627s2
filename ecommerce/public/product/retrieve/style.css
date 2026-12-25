@@ -319,3 +319,228 @@ body {
 
 .no-results-icon { font-size: 3rem; margin-bottom: 12px; }
 .no-results h3 { font-size: 1.1rem; margin-bottom: 6px; color: #555; }
+
+/* =========================================================
+   Product Reviews and Hierarchical Comments
+   ========================================================= */
+
+.product-grid {
+    align-items: start;
+}
+
+.btn-view-reviews {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px;
+    background: #edf5fc;
+    color: #1b6ca8;
+    border: 1px solid #c5dced;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-view-reviews:hover {
+    background: #dcecf9;
+}
+
+.review-section {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.section-title {
+    font-size: 1rem;
+    color: #1a1a2e;
+    margin-bottom: 14px;
+}
+
+.review-card {
+    padding: 12px;
+    margin-bottom: 14px;
+    background: #fff;
+    border: 1px solid #dce4ed;
+    border-radius: 10px;
+    min-width: 0;
+}
+
+.review-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.review-author {
+    font-size: 0.9rem;
+    color: #1a1a2e;
+}
+
+.review-rating {
+    color: #d97706;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+}
+
+.review-content {
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.comment-title {
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    color: #475569;
+}
+
+.comment-list {
+    margin-bottom: 12px;
+}
+
+.comment-card {
+    padding: 10px;
+    margin-bottom: 8px;
+    border-left: 3px solid #9dc5e5;
+    border-radius: 6px;
+    background: #f4f7fb;
+    min-width: 0;
+}
+
+.comment-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.comment-author {
+    color: #334155;
+    font-size: 0.8rem;
+}
+
+.author-badge {
+    padding: 2px 6px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-radius: 10px;
+    font-size: 0.65rem;
+}
+
+.reply-depth {
+    color: #64748b;
+    font-size: 0.68rem;
+}
+
+.comment-content {
+    color: #475569;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    margin-bottom: 8px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.comment-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-reply,
+.btn-delete-comment {
+    padding: 3px 0;
+    border: none;
+    background: transparent;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-reply {
+    color: #1b6ca8;
+}
+
+.btn-delete-comment {
+    color: #dc2626;
+}
+
+.btn-reply:hover,
+.btn-delete-comment:hover {
+    text-decoration: underline;
+}
+
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.comment-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    resize: vertical;
+}
+
+.comment-input:focus {
+    outline: none;
+    border-color: #1b6ca8;
+}
+
+.btn-post-comment {
+    align-self: flex-end;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #1b6ca8;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-post-comment:hover {
+    background: #0f4c75;
+}
+
+.btn-post-comment:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.comment-message {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+}
+
+.comment-message.success {
+    color: #15803d;
+}
+
+.comment-message.error {
+    color: #b91c1c;
+}
+
+.empty-message,
+.comment-hint {
+    font-size: 0.78rem;
+    color: #64748b;
+    line-height: 1.5;
+    padding: 6px 0;
+}

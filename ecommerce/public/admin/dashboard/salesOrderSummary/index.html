@@ -1,241 +1,323 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Admin Dashboard – HydroMax Shop</title>
-  <link rel="stylesheet" href="style.css"/>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sales Analytics Dashboard</title>
+
+    <link rel="stylesheet"
+          href="/admin/dashboard/salesOrderSummary/style.css">
+
+    <script defer
+            src="/admin/dashboard/salesOrderSummary/script.js">
+    </script>
 </head>
+
 <body>
 
-  <!-- Navbar -->
-  <nav class="navbar">
-    <div class="nav-brand">
-      <span class="nav-icon">💧</span>
-      <span>HydroMax Shop</span>
-    </div>
-    <div class="nav-links">
-      <span class="nav-welcome">Admin: <strong id="navUsername">Admin</strong></span>
-      <button class="btn-logout" onclick="logout()">Logout</button>
-    </div>
-  </nav>
+    <nav class="navbar">
+        <div class="brand">Sales Analytics</div>
 
-  <!-- Page Layout -->
-  <div class="dashboard-layout">
+        <div class="nav-right">
+            <span class="admin-badge">Administrator</span>
+            <span id="navUsername"></span>
+            <button id="logoutButton"
+                    class="btn btn-outline">
+                Logout
+            </button>
+        </div>
+    </nav>
 
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="sidebar-header">
-        <span class="sidebar-icon">🏠</span>
-        <span>Dashboard Menu</span>
-      </div>
-      <ul class="sidebar-menu">
-        <li class="sidebar-item active">
-          <span class="sidebar-item-icon">📊</span>
-          <span>Sales Order Summary</span>
-        </li>
-        <li class="sidebar-item">
-          <span class="sidebar-item-icon">📦</span>
-          <span>Products</span>
-        </li>
-        <li class="sidebar-item">
-          <span class="sidebar-item-icon">👥</span>
-          <span>Members</span>
-        </li>
-        <li class="sidebar-item">
-          <span class="sidebar-item-icon">🛒</span>
-          <span>Orders</span>
-        </li>
-      </ul>
-    </aside>
+    <main class="container">
 
-    <!-- Main Dashboard Content -->
-    <main class="dashboard-main">
+        <header class="page-header">
+            <div>
+                <h1>Sales Analytics Dashboard</h1>
+                <p>
+                    Explore sales performance across
+                    multiple business dimensions.
+                </p>
+            </div>
 
-      <!-- Page Title -->
-      <div class="page-title-bar">
-        <div>
-          <h1 class="page-title">Sales Order Summary</h1>
-          <p class="page-subtitle">Filter, sort and analyse sales data across all orders</p>
-        </div>
-        <div class="title-actions">
-          <button class="btn-export" onclick="exportCSV()">⬇ Export CSV</button>
-        </div>
-      </div>
+            <button id="exportButton"
+                    class="btn btn-primary"
+                    disabled>
+                Export CSV
+            </button>
+        </header>
 
-      <!-- Summary Stat Cards -->
-      <div class="stat-cards">
-        <div class="stat-card">
-          <div class="stat-icon" style="background:#e8f4fd;">📋</div>
-          <div class="stat-info">
-            <div class="stat-value" id="statTotalOrders">–</div>
-            <div class="stat-label">Total Orders</div>
-          </div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon" style="background:#d4edda;">💰</div>
-          <div class="stat-info">
-            <div class="stat-value" id="statTotalRevenue">–</div>
-            <div class="stat-label">Total Revenue</div>
-          </div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon" style="background:#fff3cd;">👤</div>
-          <div class="stat-info">
-            <div class="stat-value" id="statTotalCustomers">–</div>
-            <div class="stat-label">Customers</div>
-          </div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon" style="background:#f8d7da;">📈</div>
-          <div class="stat-info">
-            <div class="stat-value" id="statAvgOrder">–</div>
-            <div class="stat-label">Avg Order Value</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Filter Panel -->
-      <div class="filter-panel">
-        <div class="filter-panel-header">
-          <h2 class="filter-panel-title">
-            <span>🔍</span> Filter &amp; Sort
-          </h2>
-          <button class="btn-reset" onclick="resetFilters()">↺ Reset Filters</button>
+        <div id="message"
+             class="message hidden"
+             role="status"
+             aria-live="polite">
         </div>
 
-        <div class="filter-grid">
+        <!-- KPI Cards -->
 
-          <!-- Start Date -->
-          <div class="filter-group">
-            <label class="filter-label">Start Date</label>
-            <input
-              type="date"
-              id="startDate"
-              class="filter-input"
-            />
-          </div>
+        <section class="kpi-grid">
 
-          <!-- End Date -->
-          <div class="filter-group">
-            <label class="filter-label">End Date</label>
-            <input
-              type="date"
-              id="endDate"
-              class="filter-input"
-            />
-          </div>
+            <article class="kpi-card">
+                <span id="revenueLabel">Total Revenue</span>
+                <strong id="totalRevenue">S$0.00</strong>
+            </article>
 
-          <!-- Product Category -->
-          <div class="filter-group">
-            <label class="filter-label">Product Category</label>
-            <select id="productCategory" class="filter-input">
-              <option value="">All Categories</option>
-              <option value="Classic Bottle">Classic Bottle</option>
-              <option value="Insulated Bottle">Insulated Bottle</option>
-              <option value="Sports Bottle">Sports Bottle</option>
-              <option value="Tumbler">Tumbler</option>
-              <option value="Kids Bottle">Kids Bottle</option>
-              <option value="Infuser Bottle">Infuser Bottle</option>
-              <option value="Flask">Flask</option>
-              <option value="Travel Bottle">Travel Bottle</option>
-              <option value="Filtered Bottle">Filtered Bottle</option>
-              <option value="Corporate Gift">Corporate Gift</option>
-              <option value="Premium Bottle">Premium Bottle</option>
-              <option value="Tea Bottle">Tea Bottle</option>
-              <option value="Eco Bottle">Eco Bottle</option>
-            </select>
-          </div>
+            <article class="kpi-card">
+                <span>Total Orders</span>
+                <strong id="totalOrders">0</strong>
+            </article>
 
-          <!-- Sort By -->
-          <div class="filter-group">
-            <label class="filter-label">Sort By</label>
-            <select id="sortBy" class="filter-input">
-              <option value="order_date">Order Date (Latest First)</option>
-              <option value="total_amount">Total Amount (Highest First)</option>
-              <option value="customer_name">Customer Name (A–Z)</option>
-              <option value="status">Status</option>
-            </select>
-          </div>
+            <article class="kpi-card">
+                <span>Unique Customers</span>
+                <strong id="uniqueCustomers">0</strong>
+            </article>
 
-          <!-- Gender (bonus filter) -->
-          <div class="filter-group">
-            <label class="filter-label">Gender</label>
-            <select id="genderFilter" class="filter-input">
-              <option value="">All Genders</option>
-              <option value="M">Male</option>
-              <option value="F">Female</option>
-            </select>
-          </div>
+            <article class="kpi-card">
+                <span>Units Sold</span>
+                <strong id="totalQuantity">0</strong>
+            </article>
 
-          <!-- Status Filter -->
-          <div class="filter-group">
-            <label class="filter-label">Order Status</label>
-            <select id="statusFilter" class="filter-input">
-              <option value="">All Statuses</option>
-              <option value="COMPLETED">Completed</option>
-              <option value="PACKING">Packing</option>
-              <option value="CANCELLED">Cancelled</option>
-            </select>
-          </div>
+            <article class="kpi-card">
+                <span>Average Order Value</span>
+                <strong id="averageOrderValue">S$0.00</strong>
+            </article>
 
-        </div>
+            <article class="kpi-card">
+                <span>Unique Products</span>
+                <strong id="uniqueProducts">0</strong>
+            </article>
 
-        <!-- Search Button -->
-        <div class="filter-actions">
-          <button class="btn-search" onclick="loadSummary()">
-            🔍 Search
-          </button>
-        </div>
-      </div>
+        </section>
 
-      <!-- Message -->
-      <div id="message" class="message hidden"></div>
+        <p id="revenueNote" class="data-note"></p>
 
-      <!-- Results Table -->
-      <div class="table-panel">
-        <div class="table-panel-header">
-          <h2 class="table-panel-title">📋 Results</h2>
-          <span class="table-count" id="resultCount">No data loaded</span>
-        </div>
+        <!-- Filters -->
 
-        <div class="table-wrapper">
-          <table class="data-table" id="summaryTable">
-            <thead>
-              <tr>
-                <th>Order ID</th>
-                <th>Order Date</th>
-                <th>Customer Name</th>
-                <th>Gender</th>
-                <th>Product Name</th>
-                <th>Category</th>
-                <th>Qty</th>
-                <th>Unit Price</th>
-                <th>Total Amount</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="summaryTableBody">
-              <tr>
-                <td colspan="10" class="table-placeholder">
-                  <div class="placeholder-content">
-                    <div class="placeholder-icon">📊</div>
-                    <p>Use the filters above and click <strong>Search</strong> to load data.</p>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+        <section class="panel">
+
+            <h2>Filters & Dimensions</h2>
+
+            <p class="section-description">
+                Combine filters to explore different
+                segments of sales data.
+            </p>
+
+            <form id="filterForm">
+
+                <div class="filter-grid">
+
+                    <div class="form-group">
+                        <label for="startDate">Start Date</label>
+                        <input type="date" id="startDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endDate">End Date</label>
+                        <input type="date" id="endDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+
+                        <select id="gender">
+                            <option value="">All genders</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ageGroup">Age Group</label>
+
+                        <select id="ageGroup">
+                            <option value="">All ages</option>
+                            <option value="Under 18">Under 18</option>
+                            <option value="18-24">18–24</option>
+                            <option value="25-34">25–34</option>
+                            <option value="35-44">35–44</option>
+                            <option value="45-54">45–54</option>
+                            <option value="55-64">55–64</option>
+                            <option value="65+">65+</option>
+                            <option value="Unknown">Unknown</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productType">Product Type</label>
+
+                        <select id="productType">
+                            <option value="">All product types</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">Order Status</label>
+
+                        <select id="status">
+                            <option value="COMPLETED">Completed</option>
+                            <option value="CANCELLED">Cancelled</option>
+                            <option value="PACKING">Packing</option>
+                            <option value="ALL">All statuses</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="groupBy">Group By</label>
+
+                        <select id="groupBy">
+                            <option value="product_type">Product Type</option>
+                            <option value="product">Product</option>
+                            <option value="gender">Gender</option>
+                            <option value="age_group">Age Group</option>
+                            <option value="month">Month</option>
+                            <option value="member">Member</option>
+                            <option value="overall">Overall</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sortBy">Sort By</label>
+
+                        <select id="sortBy">
+                            <option value="total_revenue">Total Revenue</option>
+                            <option value="total_orders">Total Orders</option>
+                            <option value="unique_customers">Unique Customers</option>
+                            <option value="unique_products">Unique Products</option>
+                            <option value="total_quantity">Total Quantity</option>
+                            <option value="average_order_value">Average Order Value</option>
+                            <option value="latest_order_date">Latest Order Date</option>
+                            <option value="group_name">Group Name</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sortDirection">Sort Direction</label>
+
+                        <select id="sortDirection">
+                            <option value="DESC">Descending</option>
+                            <option value="ASC">Ascending</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="filter-actions">
+
+                    <button type="button"
+                            id="resetButton"
+                            class="btn btn-secondary">
+                        Reset Filters
+                    </button>
+
+                    <button type="submit"
+                            id="applyButton"
+                            class="btn btn-primary">
+                        Apply Filters
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Applied Filters -->
+
+        <section id="activeFilters"
+                 class="active-filters">
+        </section>
+
+        <!-- Visualization -->
+
+        <section class="panel">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Sales Performance</h2>
+                    <p id="chartDescription"
+                       class="section-description">
+                    </p>
+                </div>
+
+                <div class="form-group chart-selector">
+
+                    <label for="chartMetric">Chart Metric</label>
+
+                    <select id="chartMetric">
+                        <option value="totalRevenue">Revenue / Order Value</option>
+                        <option value="totalOrders">Orders</option>
+                        <option value="totalQuantity">Quantity</option>
+                        <option value="uniqueCustomers">Customers</option>
+                        <option value="uniqueProducts">Products</option>
+                        <option value="averageOrderValue">Average Order Value</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div id="salesChart" class="sales-chart"></div>
+
+        </section>
+
+        <!-- Summary Table -->
+
+        <section class="panel">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Sales Summary</h2>
+
+                    <p id="resultCount"
+                       class="section-description">
+                        0 groups found
+                    </p>
+                </div>
+
+                <span id="lastUpdated"
+                      class="section-description">
+                </span>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th id="groupHeading">Group</th>
+                            <th>Orders</th>
+                            <th>Customers</th>
+                            <th>Products</th>
+                            <th>Quantity</th>
+                            <th id="revenueHeading">Revenue</th>
+                            <th>Average Order Value</th>
+                            <th>Latest Order Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="summaryBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <p class="data-note">
+                Orders and unique customer counts may overlap
+                across groups. Overall KPI values are calculated
+                independently in the database.
+            </p>
+
+        </section>
+
+        <footer>
+            Sales Analytics Dashboard · Database Systems CA1
+        </footer>
 
     </main>
-  </div>
 
-  <footer class="footer">
-    <p>© 2025 HydroMax Shop · ST0525 Database Systems CA1 · Admin Panel</p>
-  </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>

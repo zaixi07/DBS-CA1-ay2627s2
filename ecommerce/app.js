@@ -9,9 +9,16 @@ const commentRoutes = require("./routes/comments");
 const adminRoutes = require("./routes/admin");
 
 const app = express();
+app.disable("x-powered-by");
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({
+    limit: "100kb"
+}));
+
+app.use(express.urlencoded({
+    extended: true,
+    limit: "100kb"
+}));
 app.use(express.static(path.join(__dirname, "public")));
 
 // API Routes
@@ -48,6 +55,59 @@ app.get("/review/delete", (req, res) => {
 });
 app.get("/admin/dashboard/salesOrderSummary", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "admin", "dashboard", "salesOrderSummary", "index.html"));
+});
+
+// ============================================================
+// API Not Found Handler
+// ============================================================
+
+app.use("/api", (req, res) => {
+
+    res.status(404).json({
+        success: false,
+        message: "API endpoint not found."
+    });
+
+});
+
+// ============================================================
+// Global Error Handling Middleware
+// ============================================================
+
+app.use((err, req, res, next) => {
+
+    if (res.headersSent) {
+        return next(err);
+    }
+
+    if (err.type === "entity.parse.failed") {
+
+        return res.status(400).json({
+            success: false,
+            message: "Invalid JSON request body."
+        });
+
+    }
+
+    if (err.type === "entity.too.large") {
+
+        return res.status(413).json({
+            success: false,
+            message: "Request body is too large."
+        });
+
+    }
+
+    console.error(
+        "Unhandled application error:",
+        err.code || err.name
+    );
+
+    return res.status(500).json({
+        success: false,
+        message: "An unexpected server error occurred."
+    });
+
 });
 
 const PORT = process.env.PORT || 3000;

@@ -1,38 +1,120 @@
 const { Pool } = require("pg");
 
+// ============================================================
+// PostgreSQL Connection Pool
+// ============================================================
+
 const pool = new Pool({
-  host: process.env.DB_HOST,
-  port: process.env.DB_PORT,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
+
+    host: process.env.DB_HOST,
+
+    port: process.env.DB_PORT,
+
+    user: process.env.DB_USER,
+
+    password: process.env.DB_PASSWORD,
+
+    database: process.env.DB_NAME
+
 });
 
-// Patch 1: Log all queries before executing
-const originalQuery = pool.query.bind(pool);
-pool.query = (text, params, callback) => {
-  console.log("Executing query:", typeof text === "object" ? text.text : text);
-  return originalQuery(text, params, callback);
-};
+// ============================================================
+// Field Name Conversion
+// ============================================================
 
-// Patch 2: Convert snake_case field names to camelCase
-const toCamelCase = (str) =>
-  str.replace(/_([a-z])/g, (_, letter) => letter.toUpperCase());
-
-const transformKeys = (obj) => {
-  if (Array.isArray(obj)) return obj.map(transformKeys);
-  if (obj !== null && typeof obj === "object") {
-    return Object.fromEntries(
-      Object.entries(obj).map(([k, v]) => [toCamelCase(k), transformKeys(v)])
+const toCamelCase = str =>
+    str.replace(
+        /_([a-z])/g,
+        (_, letter) => letter.toUpperCase()
     );
-  }
-  return obj;
+
+const transformKeys = value => {
+
+    if (value === null || value === undefined) {
+        return value;
+    }
+
+    // Preserve PostgreSQL date and binary values.
+
+    if (
+        value instanceof Date ||
+        Buffer.isBuffer(value)
+    ) {
+        return value;
+    }
+
+    if (Array.isArray(value)) {
+        return value.map(transformKeys);
+    }
+
+    // Transform plain objects only.
+
+    if (
+        typeof value === "object" &&
+        (
+            Object.getPrototypeOf(value) === Object.prototype ||
+            Object.getPrototypeOf(value) === null
+        )
+    ) {
+
+        return Object.fromEntries(
+
+            Object.entries(value).map(
+
+                ([key, item]) => [
+
+                    toCamelCase(key),
+
+                    transformKeys(item)
+
+                ]
+
+            )
+
+        );
+
+    }
+
+    return value;
+
 };
 
-const query = async (text, params) => {
-  const result = await pool.query(text, params);
-  result.rows = transformKeys(result.rows);
-  return result;
+// ============================================================
+// Database Query Helper
+// ============================================================
+
+const query = async (text, params = []) => {
+
+    if (process.env.NODE_ENV !== "production") {
+
+        console.log(
+            "Executing query:",
+            typeof text === "object" ? text.text : text
+        );
+
+    }
+
+    const result = await pool.query(text, params);
+
+    result.rows = transformKeys(result.rows);
+
+    return result;
+
 };
 
-module.exports = { query };
+// ============================================================
+// Connection Error Handling
+// ============================================================
+
+pool.on("error", error => {
+
+    console.error(
+        "Unexpected database connection error:",
+        error.code || error.name
+    );
+
+});
+
+module.exports = {
+    query
+};

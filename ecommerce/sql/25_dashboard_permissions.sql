@@ -5,14 +5,14 @@
 BEGIN;
 
 GRANT USAGE ON SCHEMA public
-TO ecommerce_user;
+TO zaixi;
 
 GRANT SELECT ON TABLE
     public.member,
     public.product,
     public.sale_order,
     public.sale_order_item
-TO ecommerce_user;
+TO zaixi;
 
 
 -- Remove default public execution privileges
@@ -57,7 +57,7 @@ GRANT EXECUTE ON FUNCTION
         TEXT,
         TEXT
     )
-TO ecommerce_user;
+TO zaixi;
 
 GRANT EXECUTE ON FUNCTION
     public.get_sale_order_kpi(
@@ -68,6 +68,6 @@ GRANT EXECUTE ON FUNCTION
         TEXT,
         TEXT
     )
-TO ecommerce_user;
+TO zaixi;
 
 COMMIT;

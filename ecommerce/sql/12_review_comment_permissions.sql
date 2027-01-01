@@ -26,4 +26,4 @@ TO zaixi;
 -- Required for preserving comment hierarchy
 GRANT UPDATE (parent_comment_id)
 ON TABLE public.comment
-TO ecommerce_user;
+TO zaixi;

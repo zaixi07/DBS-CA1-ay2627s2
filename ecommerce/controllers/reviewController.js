@@ -41,8 +41,10 @@ function handleDatabaseError(res, error) {
         });
     }
 
-    // Unexpected database errors
-    console.error('Review operation failed:', error);
+    // Log limited error information
+    console.error('Review operation failed:', {
+        code: error.code || 'UNKNOWN_ERROR'
+    });
 
     return res.status(500).json({
         success: false,

@@ -40,7 +40,10 @@ function handleDatabaseError(error, res) {
         });
     }
 
-    console.error("Comment operation failed:", error);
+    // Log limited error information
+    console.error("Comment operation failed:", {
+        code: error.code || "UNKNOWN_ERROR"
+    });
 
     return res.status(500).json({
         success: false,
@@ -48,7 +51,11 @@ function handleDatabaseError(error, res) {
     });
 }
 
+// ============================================================
+// CREATE COMMENT
 // POST /api/comments
+// ============================================================
+
 async function createComment(req, res) {
     try {
         const memberId = req.user.id;
@@ -77,7 +84,11 @@ async function createComment(req, res) {
     }
 }
 
+// ============================================================
+// RETRIEVE COMMENTS
 // GET /api/comments/review/:reviewId
+// ============================================================
+
 async function getComments(req, res) {
     try {
         const reviewId = req.params.reviewId;
@@ -97,7 +108,11 @@ async function getComments(req, res) {
     }
 }
 
+// ============================================================
+// DELETE COMMENT
 // DELETE /api/comments/:id
+// ============================================================
+
 async function deleteComment(req, res) {
     try {
         const memberId = req.user.id;

@@ -1,37 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Register – HydroMax Shop</title>
-  <link rel="stylesheet" href="/auth/register/style.css"/>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <title>Register – HydroMax Shop</title>
+
+    <link rel="stylesheet" href="/auth/register/style.css"/>
 </head>
+
 <body>
-  <div class="container">
-    <h1>HydroMax Shop</h1>
-    <div class="card">
-      <h2>Register</h2>
-      <div id="message" class="message hidden"></div>
-      <form id="registerForm">
-        <label>Username</label>
-        <input type="text" id="username" placeholder="Choose a username" required/>
-        <label>Email</label>
-        <input type="email" id="email" placeholder="Enter your email" required/>
-        <label>Date of Birth</label>
-        <input type="date" id="dob" required/>
-        <label>Password</label>
-        <input type="password" id="password" placeholder="Create a password" required/>
-        <label>Gender</label>
-        <select id="gender" required>
-          <option value="">Select gender</option>
-          <option value="M">Male</option>
-          <option value="F">Female</option>
-        </select>
-        <button type="submit" id="registerBtn" lass="btn-primary">Register</button>
-      </form>
-      <p>Already have an account? <a href="/auth/login">Login here</a></p>
+
+    <div class="container">
+
+        <h1>HydroMax Shop</h1>
+
+        <div class="card">
+
+            <h2>Register</h2>
+
+            <div
+                id="message"
+                class="message hidden"
+                role="status"
+                aria-live="polite">
+            </div>
+
+            <form id="registerForm" method="post" action="/api/auth/register"></form>
+
+                <!-- Username -->
+                <label for="username">Username</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Choose a username"
+                    autocomplete="username"
+                    required
+                />
+
+                <!-- Email -->
+                <label for="email">Email</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                />
+
+                <!-- Date of Birth -->
+                <label for="dob">Date of Birth</label>
+
+                <input
+                    type="date"
+                    id="dob"
+                    name="dob"
+                    autocomplete="bday"
+                    required
+                />
+
+                <!-- Password -->
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create a password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                />
+
+                <!-- Gender -->
+                <label for="gender">Gender</label>
+
+                <select
+                    id="gender"
+                    name="gender"
+                    required
+                >
+                    <option value="">Select gender</option>
+                    <option value="M">Male</option>
+                    <option value="F">Female</option>
+                </select>
+
+                <!-- Register Button -->
+                <button
+                    type="submit"
+                    id="registerBtn"
+                    class="btn-primary"
+                >
+                    Register
+                </button>
+
+            </form>
+
+            <p>
+                Already have an account?
+                <a href="/auth/login">Login here</a>
+            </p>
+
+        </div>
+
     </div>
-  </div>
-  <script src="/auth/register/script.js"></script>
+
+    <script src="/auth/register/script.js"></script>
+
 </body>
+
 </html>

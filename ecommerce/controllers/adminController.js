@@ -1,15 +1,27 @@
 const adminModel = require("../models/adminModel");
 
 // ============================================================
-// Extract Query Parameters
+// Extract and Validate Query Parameters
 // ============================================================
 
 function extractFilters(query) {
 
     const normalize = value => {
 
+        if (value === undefined || value === null) {
+            return null;
+        }
+
+        // Reject arrays, objects and other invalid input types
         if (typeof value !== "string") {
-            return value;
+
+            const error = new Error(
+                "Invalid filter parameter format."
+            );
+
+            error.statusCode = 400;
+
+            throw error;
         }
 
         const trimmed = value.trim();
@@ -108,6 +120,17 @@ const validationErrors = new Set([
 
 function handleError(error, res) {
 
+    // Invalid query parameter format
+    if (
+        error.statusCode === 400 &&
+        error.message === "Invalid filter parameter format."
+    ) {
+        return res.status(400).json({
+            success: false,
+            message: error.message
+        });
+    }
+
     // Business validation errors from PostgreSQL
     if (
         error.code === "P0001" &&
@@ -141,7 +164,10 @@ function handleError(error, res) {
         });
     }
 
-    console.error("Dashboard operation failed:", error);
+    // Log limited error information
+    console.error("Dashboard operation failed:", {
+        code: error.code || "UNKNOWN_ERROR"
+    });
 
     return res.status(500).json({
         success: false,
